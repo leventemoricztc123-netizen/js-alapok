@@ -388,13 +388,62 @@ const friends = ["Levente","Mate","Tanárúr"];
 
 // console.log(shifted);
 
-console.log(friends.indexOf("Tanárúr"));
+// console.log(friends.indexOf("Tanárúr"));
 
-console.log(friends.indexOf("Dávid"));
-console.log(friends.includes("Balázs"));
+// console.log(friends.indexOf("Dávid"));
+// console.log(friends.includes("Balázs"));
 
-if (friends.includes("Levente")) {
-    console.log(`Leventw a barátok között van. ${friends.indexOf("Olivér")}`);
+// if (friends.includes("Levente")) {
+//     console.log(`Leventw a barátok között van. ${friends.indexOf("Olivér")}`);
+// } else {
+//     console.log(`Levente nincs benne a barátok között.`);
+// }
+
+
+const janos = {
+  firstName: 'János',
+  lastName: 'Kovács',
+  age: 2037 - 1991,
+  job: 'tanár',
+  friends: ['Michael', 'Peter', 'Steven']
+};
+
+console.log(janos);
+
+console.log(janos.lastName); 
+console.log(janos['lastName']); 
+
+const nameKey = 'Name';
+
+console.log(janos['first' + nameKey]); 
+console.log(janos['last' + nameKey]);  
+
+console.log(janos[`first${nameKey}`]); 
+
+// Hibás szintaxis, ne futtasd így:
+// console.log(janos.'first' + nameKey);
+
+const interestedIn = prompt(
+  'Mit szeretnél tudni Jánosról? Válassz: firstName, lastName, age, job, friends'
+);
+
+console.log(interestedIn);
+console.log(janos.interestedIn); 
+console.log(janos[interestedIn]);
+
+if (janos[interestedIn]) {
+  console.log(janos[interestedIn]);
 } else {
-    console.log(`Levente nincs benne a barátok között.`);
+  console.log('Hibás kérés! Válassz: firstName, lastName, age, job, friends');
 }
+
+janos.location = 'Portugália';
+janos['twitter'] = '@janos';
+console.log(janos);
+
+janos.job = 'programozó';
+janos['job'] = 'tanár';
+
+console.log(
+  `${janos.firstName} barátainak száma ${janos.friends.length}, és a legjobb barátját ${janos.friends[0]}nek hívják.`
+);
